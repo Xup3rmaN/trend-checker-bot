@@ -1,0 +1,8 @@
+praw>=7.7
+python-dotenv>=1.0
+pyyaml>=6.0
+requests>=2.31
+openai>=1.40
+python-telegram-bot>=21
+google-api-python-client>=2.0
+google-search-results>=2.4

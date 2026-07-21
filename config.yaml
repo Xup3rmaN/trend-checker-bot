@@ -1,0 +1,46 @@
+# === Конфигурация трендбота ===
+
+# Куда писать заметки-тренды (относительно корня vault)
+output_dir: "500 ТРЕНДЫ"
+
+# Через сколько дней тренд считается устаревшим и уезжает в _archive/
+stale_after_days: 30
+
+# --- Reddit ---
+# Категории маппятся на твою нумерованную систему (1000-9000).
+# Каждый сабреддит -> категория. Добавляй свои.
+# Порог тренда: заметки с баллом ниже уезжают в _archive/low (не на главной).
+min_trend_score: 60
+
+reddit:
+  limit_per_sub: 8           # постов с сабреддита (меньше = быстрее актор)
+  listing: "top"             # top | hot | rising
+  time_filter: "month"       # для top: hour|day|week|month|year|all (month = качественнее)
+  # По 1 сабреддиту на категорию — синхронный Apify медленный, большие
+  # пачки упираются в таймаут. Добавляй по мере надобности и следи за временем.
+  subreddits:
+    "3D":
+      - blender
+    "ВИЗУАЛ И ГРАФИКА":
+      - graphic_design
+    "ВИДЕО И АНИМАЦИЯ":
+      - AfterEffects
+    "КОД И ИИ":
+      - StableDiffusion
+    "КОНТЕНТ":
+      - NewTubers
+
+# --- YouTube (официальный Data API v3, бесплатно) ---
+# time_filter берётся из reddit.time_filter (общий период поиска).
+# search.list = 100 ед. квоты, дневной лимит 10000 -> ~90 поисков/день.
+youtube:
+  search_limit: 25          # видео за поиск (<=50)
+  order: "relevance"        # relevance | viewCount | date | rating
+  lang: "en"                # YouTube — англоязычный, en даёт лучше выдачу
+  fetch_limit: 10           # видео на тему для сбора-по-темам (/top)
+  topics:                   # темы для /top (сбор без явного запроса)
+    - blender animation
+    - after effects tutorial
+    - stable diffusion ai
+    - graphic design trends
+    - youtube channel growth
