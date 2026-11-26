@@ -29,6 +29,7 @@ from sources import apify_reddit as reddit_source
 from sources import youtube as youtube_source
 import score
 import writer
+from run import vault_root
 
 try:
     from telegram import (InlineKeyboardButton, InlineKeyboardMarkup, Update,
@@ -51,9 +52,7 @@ def load_config() -> dict:
         return yaml.safe_load(f)
 
 
-def vault_root() -> str:
-    # _bot лежит в "<vault>/500 ТРЕНДЫ/_bot" -> поднимаемся на 2 уровня.
-    return os.path.dirname(os.path.dirname(HERE))
+
 
 
 def _allowed_ids() -> set[int]:

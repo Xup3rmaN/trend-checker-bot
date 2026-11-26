@@ -55,8 +55,12 @@ def load_config() -> dict:
 
 
 def vault_root() -> str:
-    # _bot лежит в "<vault>/500 ТРЕНДЫ/_bot" -> поднимаемся на 2 уровня
-    return os.path.dirname(os.path.dirname(HERE))
+    configured = os.getenv("TREND_VAULT_DIR", "").strip()
+    if configured:
+        return os.path.abspath(os.path.expanduser(configured))
+    if os.path.basename(HERE) == "_bot" and os.path.basename(os.path.dirname(HERE)) == "500 ТРЕНДЫ":
+        return os.path.dirname(os.path.dirname(HERE))
+    return os.path.join(HERE, "vault")
 
 
 def _demo_trends():
@@ -110,7 +114,6 @@ def _parse_period() -> str | None:
 def main() -> int:
     demo = "--demo" in sys.argv
     query = _parse_query()
-    load_dotenv(os.path.join(HERE, ".env"))
     cfg = load_config()
 
     # Переопределение периода на лету (week/month/...) — не трогая config
@@ -183,6 +186,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    load_dotenv(os.path.join(HERE, ".env"))
     # Флаг «идёт поиск» для спиннера на Homepage: ставим до старта,
     # снимаем всегда (даже при ошибке), иначе спиннер зависнет.
     _set_running(True)
